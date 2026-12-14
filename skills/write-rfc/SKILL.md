@@ -1,6 +1,7 @@
 ---
 name: write-rfc
 description: Expand a user's rough feature, architecture, product, process, or technical request into a concrete RFC/design proposal as a single Markdown file. Use when the user says "/write-rfc", "write an RFC", "draft an RFC", "turn this into a spec", "survey approaches", or asks the agent to concretize a vague request before implementation. Produces an untracked-by-default rfc-*.md file in the repo's RFC/documentation location.
+argument-hint: "What should the RFC cover?"
 ---
 
 Turn a request into a self-contained RFC that a fresh implementer or reviewer can use to make decisions. The output is a **single Markdown file** whose basename starts with `rfc-`.

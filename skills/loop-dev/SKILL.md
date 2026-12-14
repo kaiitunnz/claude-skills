@@ -1,11 +1,12 @@
 ---
 name: loop-dev
 description: Run the full autonomous dev loop to ship a request end-to-end — plan (via /loop-plan), branch, implement with commits along the way, verify to green, then ship. Handles both code deliverables (branch → implement → verify → PR) and document deliverables (draft → revise → commit). Accepts `lean` / `thorough` to select how hard the plan and revise loops work. Runs autonomously; halts only on something breaking or unresolvable. Use when the user says "/loop-dev", "build and ship this", or "take this request all the way out". Distinct from the built-in /loop interval runner.
+argument-hint: "[request] [draft] [lean | thorough]"
 ---
 
 Take a request from words to a shipped deliverable, autonomously. This is an **orchestrator**: plan with `/loop-plan`, then execute and release by delegating to the dedicated skills. Never re-implement a delegated skill's work — invoke it, read its output, move on.
 
-`ARGUMENTS` is the request (any type), plus optional `draft` to pass through to PR creation. If the request is empty, use the conversation's current one; if there is none, stop and ask.
+`ARGUMENTS` is the request (any type), plus optional `draft` to pass through to PR creation and optional `lean` / `thorough` (see **Review profile**). If the request is empty, use the conversation's current one; if there is none, stop and ask.
 
 Invoking `/loop-dev` authorizes the whole pipeline — planning, branching, committing, verifying, and shipping — and the subagents its planning, exploration, and document-critique steps define; a default that withholds subagents "unless the user asks" is satisfied by the invocation itself. Do **not** re-confirm each step. Do halt and surface whenever a step fails, is ambiguous, or wants to widen scope beyond the request.
 

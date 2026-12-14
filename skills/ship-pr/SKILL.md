@@ -1,6 +1,7 @@
 ---
 name: ship-pr
 description: Take a finished branch all the way out — verify (pre-commit + full tests), commit, push, open a PR, then critically self-review and address every finding before reporting done. Orchestrates the other git/PR/review skills when they're installed and falls back to doing each step inline when they aren't. Optional arguments: `draft` opens the PR as a draft, `e2e` runs the end-to-end suite in the verify gate, `lean` / `thorough` selects how hard the revise loop works. Use when the user says "ship it", "/ship-pr", or "take this to a PR".
+argument-hint: "[draft] [e2e] [lean | thorough]"
 ---
 
 Drive a ready branch through the whole release path: **verify → commit → push → open PR → revise (self-review + address findings + final verify) → done**. This is an orchestrator. Each step has a dedicated skill; when that skill is installed, invoke it and treat it as authoritative for its step. When it isn't, do the step inline following the principles named here. Never duplicate a delegated skill's work — call it, read its output, move on.
