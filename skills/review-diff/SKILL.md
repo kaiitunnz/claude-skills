@@ -1,6 +1,7 @@
 ---
 name: review-diff
 description: Review a local diff for correctness, design, tests and docs, and compliance with the project's coding guidelines. Args select the diff source — `unstaged`, `staged`, `all [<base>]` (the whole branch including uncommitted and untracked work), or a `<target> [<base>]` range (defaulting `<base>` to the fetched remote default branch). With no args, reviews staged, unstaged, and untracked worktree changes. Surfaces real issues without padding and ends with a Looks good / Needs changes / Major rework verdict. Use when the user says "review my changes", "/review-diff", or wants a critique of work-in-progress code before committing.
+argument-hint: "[unstaged | staged | all [<base>] | <target> [<base>]]"
 ---
 
 Review a local diff rigorously. The user wants a critical, no-padding review that weighs **design** and **tests and docs** as heavily as **correctness** — not generic praise, not a summary of the diff.

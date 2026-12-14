@@ -1,6 +1,7 @@
 ---
 name: verify-impl
 description: Run a project's static checks and tests as a pre-push / pre-PR gate — formatting, lint, type-check, and the test suite — and report a clear green/red verdict, in any language. Prefers the repo's own declared verify command (pre-commit, a CONTRIBUTING/AGENTS step, a Makefile/justfile target, a CI script); when none is declared, composes one from the project's configured toolchain via a per-language reference (Python today; add a reference per new language). Surfaces failures faithfully; does not fix them. Use when the user says "verify my changes", "run the checks", "is it green", "/verify-impl", or before committing/pushing. Not for confirming runtime behavior by launching the app — that's the built-in `verify` skill.
+argument-hint: "[test paths] [e2e]"
 ---
 
 # Verify Implementation

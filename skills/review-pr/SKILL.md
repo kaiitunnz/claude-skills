@@ -1,6 +1,7 @@
 ---
 name: review-pr
 description: Review a pull request for correctness, design, tests and docs, and compliance with the project's coding guidelines. Optional PR number or URL — defaults to the PR for the current branch. Checks out the PR locally, reads the description (or infers intent from the diff), surfaces real issues without padding, and ends with a clear merge verdict. Use when the user says "review this PR", "/review-pr", or pastes a PR link asking for a review.
+argument-hint: "[PR number or URL]"
 ---
 
 Review a pull request rigorously. The user wants a critical, no-padding review that weighs **design** and **tests and docs** as heavily as **correctness** — not generic praise, not a summary of the diff.

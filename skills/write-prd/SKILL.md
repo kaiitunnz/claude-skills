@@ -1,6 +1,7 @@
 ---
 name: write-prd
 description: Turn a rough product idea, customer problem, or feature request into a concrete product requirements document (PRD) as a single Markdown file. Use when the user says "/write-prd", "write a PRD", "draft a product requirements document", "define the product requirements", or needs a product brief before technical design or implementation. Produces an untracked-by-default prd-*.md file in the repo's documentation location.
+argument-hint: "What product or feature should the PRD cover?"
 ---
 
 Turn a request into a self-contained product requirements document that aligns product, design, and engineering on the problem, intended users, scope, requirements, and measures of success. The output is a **single Markdown file** whose basename starts with `prd-`. A PRD defines the product outcome and the constraints around it; it does not prescribe the implementation. A downstream RFC or technical plan can make implementation decisions when needed.

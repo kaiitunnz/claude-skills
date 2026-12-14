@@ -1,11 +1,12 @@
 ---
 name: loop-plan
 description: Iterate a request into a converged, written plan through a self-review loop — break down intent, explore the codebase, draft a plan to a file, then have a fresh-context subagent critique it and revise until no material issues remain. Handles any request type (bug fix, feature, redesign, paper draft). Accepts `lean` / `thorough` to select how hard the convergence loop works. Runs autonomously; does not enter plan mode and does not pause for approval. Use when the user says "/loop-plan", "plan this out", or as the planning phase of /loop-dev. Distinct from the built-in /loop interval runner.
+argument-hint: "[request] [lean | thorough]"
 ---
 
 Turn a request into a **converged, written plan** — one that a fresh reviewer signs off on — without entering plan mode and without pausing for approval. This runs autonomously: work the loop to convergence, then report. Only halt on something genuinely breaking or an ambiguity you cannot resolve by investigating.
 
-`ARGUMENTS` is the request: a bug fix, new feature, redesign, paper draft, or anything else. If empty, use the conversation's current request. If there is none, stop and ask what to plan.
+`ARGUMENTS` is the request: a bug fix, new feature, redesign, paper draft, or anything else, plus optional `lean` / `thorough` (see **Review profile**). If empty, use the conversation's current request. If there is none, stop and ask what to plan.
 
 Invoking `/loop-plan` authorizes the exploration subagents in step 2 and the review subagent in step 4 — a default that withholds subagents "unless the user asks" is satisfied by the invocation itself. It authorizes those, not delegation generally; an instruction forbidding subagents outright still wins and is reported in step 5.
 

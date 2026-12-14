@@ -1,6 +1,7 @@
 ---
 name: loop-revise
 description: Critically self-review a just-shipped change, drive every review finding to resolution, then confirm the result is still green. Runs a cold review, addresses findings, and re-reviews each round's fixes until it converges, then closes with a final full-verify gate. Orchestrates /review-diff, /address-review, and the repo's verify skill when installed; falls back inline when they aren't. Optional argument is a PR number/URL or a diff range; defaults to the open PR for the current branch. Add `e2e` to include the end-to-end suite in the verify gates, `no-commit` to keep every change uncommitted, and `lean` / `thorough` to select how hard the loop works. Use when the user says "/loop-revise", "review and fix what I just shipped", or as the revision phase of /ship-pr.
+argument-hint: "[PR number or URL | staged | unstaged | <target> [<base>]] [e2e] [no-commit] [lean | thorough]"
 ---
 
 Take a change (usually committed and pushed as a PR) and drive it to a **reviewed, resolved, verified-green** state. This is the **review → address findings → re-review** loop, run to convergence and capped with a final verify gate. It's an orchestrator: each sub-step has a dedicated skill; when that skill is installed, invoke it and treat it as authoritative; when it isn't, do the step inline following the principles named here. Never duplicate a delegated skill's work — call it, read its output, move on.

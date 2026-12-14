@@ -1,6 +1,7 @@
 ---
 name: rebase-main
 description: Rebase the current branch onto the latest base branch (usually `main`), resolve trivial plumbing conflicts (lockfiles, generated files) cleanly, surface real semantic conflicts, and re-run the project's verify command. Asks before force-pushing if the branch is already on the remote. Use when the user says "rebase onto main", "sync with main", or "/rebase-main".
+argument-hint: "[base branch]"
 ---
 
 Rebase the current branch onto the latest base, handle conflicts deliberately, verify the result. The user wants linear history without the foot-guns.

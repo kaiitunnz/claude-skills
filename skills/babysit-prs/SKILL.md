@@ -1,6 +1,7 @@
 ---
 name: babysit-prs
 description: Sweep your open PRs and drive each toward mergeable — for every PR you authored, bring stale branches up to date, fix failing CI (via /address-ci-failures), implement accepted review feedback (via /address-review), re-verify, and report per-PR status. One idempotent sweep meant to be re-run on a cadence; pair with the built-in /loop or /schedule for continuous babysitting. Acts only on your own PRs and never force-pushes, merges, or posts review replies unattended. Use when the user says "/babysit-prs", "keep my PRs green", or "watch my open PRs".
+argument-hint: "[PR number or URL | report]"
 ---
 
 Drive every open PR you own toward **mergeable** — CI green, branch current, review feedback addressed — doing the mechanical work and surfacing everything that needs a human. This is **one sweep**: assess each PR against live GitHub state, act on the clear blockers, report the rest. It's designed to be **re-run** on a cadence (the built-in `/loop` interval runner, or `/schedule` for a cron cloud agent), so a single invocation does one pass and stops — the next tick picks up whatever moved. It's also an **orchestrator**: the per-PR work is delegated to the dedicated skills; invoke them and trust their output.
